@@ -31,21 +31,25 @@ jobs:
         env:
           URL_SERVIDOR: ${{ secrets.URL_SERVIDOR }}
         run: python netvideo.py
+        continue-on-error: true
 
       - name: Generar Series (M3U)
         env:
           URL_SERVIDOR: ${{ secrets.URL_SERVIDOR }} 
         run: python netvideo_series.py
+        continue-on-error: true
         
       - name: Generar Peliculas (JSON)
         env:
           URL_SERVIDOR: ${{ secrets.URL_SERVIDOR }} 
         run: python netvideo_json.py
+        continue-on-error: true
 
       - name: Generar Series (JSON)
         env:
           URL_SERVIDOR: ${{ secrets.URL_SERVIDOR }} 
         run: python netvideo_series_json.py
+        continue-on-error: true
         
       # --- 2. ENVIAR TODO A DROPBOX ---
       - name: Subir listas a Dropbox
@@ -55,6 +59,7 @@ jobs:
           DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
         run: |
           python subir_dropbox.py netvideo.pelis.m3u netvideo.series.m3u netvideo_pelis.json netvideo_series.json
+        continue-on-error: true
 
       # --- 3. RESPALDO EN REPO CENTRAL (Guia) ---
       - name: Publicar listas en el repo central (Guia sin LFS)
