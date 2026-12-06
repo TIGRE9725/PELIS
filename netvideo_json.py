@@ -149,7 +149,8 @@ def generar_pelis_json():
                             titulo = re.sub(r'(?i)(\.720p?|\.1080p?|\.480p?|\.lat|\.spa|\.eng|\.sub|\.mp4|\.mkv|\.avi).*$', '', nombre_archivo).replace('.', ' ')
                         titulo = titulo.title()
                     except: pass
-                    
+
+                    tiempo_actual = int(time.time())
                     # ORDEN DE CAMPOS PARA TV Y DOBLE ETIQUETA BACKDROP
                     info_dict = {
                         "plot": sinopsis,
@@ -158,7 +159,8 @@ def generar_pelis_json():
                         "bg": backdrop,
                         "year": year_lanzamiento,
                         "director": director_lista,
-                        "cast": cast_lista
+                        "cast": cast_lista,
+                        "added": tiempo_actual
                     }
                     
                     lista_final.append({
